@@ -8,6 +8,10 @@
 # release-pkgmgr-pr.yml in cyberskill-official/cyberos (never hand-typed), then copied
 # here as-is.
 #
+# depends_on formula: "cyberos-cli" pulls in the Layer 1 CLI (a different product that
+# happens to share the "cyberos" name upstream, see Formula/cyberos-cli.rb) alongside
+# the app, by request: one "brew install --cask cyberos" installs both.
+#
 # zap trash: paths are PLAUSIBLE CANDIDATES derived from the confirmed Tauri identifier
 # (os.cyberskill.world.desktop), NOT confirmed-observed paths.
 cask "cyberos" do
@@ -23,6 +27,8 @@ cask "cyberos" do
     url :url
     strategy :github_latest
   end
+
+  depends_on formula: "cyberos-cli"
 
   app "CyberOS.app"
 
